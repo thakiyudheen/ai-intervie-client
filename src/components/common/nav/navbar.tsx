@@ -30,9 +30,7 @@ export const Navbar = () => {
           <div className="flex items-center gap-3  ">
             <FaUserCircle size={"2rem"} className="text-gray-400" />
             <div>
-              <p className="text-[.9rem] text-gray-900">
-                {user?.firstName} {user?.lastName}
-              </p>
+              <p className="text-[.9rem] text-gray-900">{user?.firstName}</p>
               <p className="text-[.7rem] text-gray-500">{user?.email}</p>
             </div>
           </div>

@@ -79,7 +79,12 @@ export const BaseModal: React.FC<BaseModalProps> = ({
   const animationProps = getAnimation(animation);
   const positionClass = getPositionClass(position);
 
-  const defaultModalClass = ` bg-white dark:bg-white rounded-lg shadow-lg px-[2rem] p-[1.5rem] `;
+  const defaultModalClass = `
+    bg-white 
+    rounded-lg shadow-lg 
+    px-4 sm:px-6 md:px-8 py-4 
+    max-h-[90vh] overflow-y-auto
+  `;
 
   return (
     <AnimatePresence>
@@ -87,7 +92,7 @@ export const BaseModal: React.FC<BaseModalProps> = ({
         <>
           {/* Overlay */}
           <motion.div
-            className={clsx("fixed inset-0 bg-black/40 z-40 ", overlayClassName)}
+            className={clsx("fixed inset-0 bg-black/40 z-40", overlayClassName)}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
