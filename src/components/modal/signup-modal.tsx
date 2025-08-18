@@ -31,7 +31,7 @@ export const SignupModal: React.FC<ModalProps> = ({ isOpen, onClose }) => {
     <BaseModal
       isOpen={isOpen}
       onClose={onClose}
-      className="w-[30rem]"
+      className="w-[50%]"
       animation="slide"
     >
       <ModalHeader
