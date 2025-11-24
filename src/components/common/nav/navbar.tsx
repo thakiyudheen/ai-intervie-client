@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { Cpu, Bot, Menu, X, User2, ChevronDown, LogOut } from "lucide-react";
 import { useAppSelector } from "@/hook";
 import { RootState } from "@/store";
-import { ConfirmLogoutModal } from "@/components/modal/confirm-logout-modal";
+import { ConfirmLogoutModal } from "./logout-modal";
 
 interface NavbarProps {
   children: ReactNode;
@@ -172,16 +172,13 @@ export const Navbar: React.FC<NavbarProps> = ({ children }) => {
         </div>
       </div>
 
-      {/* LOGOUT MODAL */}
       <ConfirmLogoutModal
         isOpen={isLogoutModal}
         onClose={() => setLogoutModal(false)}
       />
 
-      {/* PAGE CONTENT */}
       <div className="pt-18">{children}</div>
 
-      {/* CSS */}
       <style jsx>{`
         .nav-link {
           color: #666;
