@@ -1,10 +1,6 @@
 "use client";
-import HomePage from "@/components/home-page";
+import LandingPage from "@/components/home-page/home";
 
-export default function Home() {
-  return (
-    <div className="bg-white">
-      <HomePage />
-    </div>
-  );
+export default function Page() {
+  return <LandingPage />;
 }

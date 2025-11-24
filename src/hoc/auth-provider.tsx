@@ -12,7 +12,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const { user, loading } = useAppSelector((state) => state.user);
   const [hasFetched, setHasFetched] = useState(false);
 
-  const publicRoutes = ["/", "/login", "/register"];
+  const publicRoutes = [ "/authentication/login", "/authentication/signup",'/'];
 
   useEffect(() => {
     const fetchUser = async () => {
@@ -27,7 +27,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     const isPublic = publicRoutes.includes(pathname);
 
     if (hasFetched && !user && !isPublic) {
-      router.replace("/");
+      router.replace("/authentication/login");
     }
   }, [hasFetched, user, pathname, router]);
 

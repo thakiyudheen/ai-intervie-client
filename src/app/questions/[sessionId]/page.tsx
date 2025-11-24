@@ -1,7 +1,8 @@
 "use client";
-import { QuestionsPage } from "@/page/questions";
 
-export default function QuestionsSection() {
+import { QuestionsPage } from "@/components/question-and-answer";
+
+export default function Page() {
   return (
     <div className="bg-white">
       <QuestionsPage />

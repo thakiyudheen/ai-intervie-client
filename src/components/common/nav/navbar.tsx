@@ -1,101 +1,211 @@
 "use client";
 
-import { SignupModal } from "@/components/modal/signup-modal";
-import { BaseButton } from "../base-button";
-import { BasePageContainer } from "../base-page-container";
-import { useState } from "react";
-import { useAppDispatch, useAppSelector } from "@/hook";
+import { useState, useEffect, useRef, ReactNode } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { Cpu, Bot, Menu, X, User2, ChevronDown, LogOut } from "lucide-react";
+import { useAppSelector } from "@/hook";
 import { RootState } from "@/store";
-import { BaseSpinner } from "../base-spinner";
-import { logoutUser } from "@/store/actions/logout";
-import { Menu, X } from "lucide-react";
-import { FaUserCircle } from "react-icons/fa";
+import { ConfirmLogoutModal } from "@/components/modal/confirm-logout-modal";
 
-export const Navbar = () => {
-  const dispatch = useAppDispatch();
-  const [isOpen, setOpen] = useState(false);
+interface NavbarProps {
+  children: ReactNode;
+}
+
+export const Navbar: React.FC<NavbarProps> = ({ children }) => {
+  const router = useRouter();
+
   const [isMenuOpen, setMenuOpen] = useState(false);
+  const [showDropdown, setShowDropdown] = useState(false);
+  const [isLogoutModal, setLogoutModal] = useState(false);
 
-  const toggleModal = () => setOpen((pre) => !pre);
-  const toggleMenu = () => setMenuOpen((pre) => !pre);
+  const { user } = useAppSelector((state: RootState) => state.user);
 
-  const { user, loading } = useAppSelector((state: RootState) => state.user);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
-  // 🔑 Shared profile block (used for desktop + mobile)
-  const ProfileBlock = () => (
-    <>
-      {user ? (
-        <>
-          {/* Profile Section */}
-          <div className="flex items-center gap-3  ">
-            <FaUserCircle size={"2rem"} className="text-gray-400" />
-            <div>
-              <p className="text-[.9rem] text-gray-900">{user?.firstName}</p>
-              <p className="text-[.7rem] text-gray-500">{user?.email}</p>
-            </div>
-          </div>
+  // Close dropdown on outside click
+  useEffect(() => {
+    const handleClick = (e: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(e.target as Node)
+      ) {
+        setShowDropdown(false);
+      }
+    };
 
-          {/* Logout Button */}
-          <BaseButton
-            onClick={() => {
-              dispatch(logoutUser());
-              setMenuOpen(false);
-            }}
-            className="w-full text-center text-sm text-white bg-black px-4 py-2 rounded-full transition-all duration-300 hover:opacity-90 hover:scale-[1.02]"
-          >
-            Logout
-          </BaseButton>
-        </>
-      ) : (
-        <BaseButton
-          onClick={() => {
-            toggleModal();
-            setMenuOpen(false);
-          }}
-          className="w-full text-center text-white bg-black px-4 py-2 rounded-full transition-all duration-300 hover:opacity-90 hover:scale-[1.02]"
-        >
-          {loading ? <BaseSpinner /> : "Login"}
-        </BaseButton>
-      )}
-    </>
-  );
+    document.addEventListener("mousedown", handleClick);
+    return () => document.removeEventListener("mousedown", handleClick);
+  }, []);
 
   return (
-    <BasePageContainer className="bg-white py-[1rem] shadow-md transition-all duration-300">
-      <nav className="flex items-center justify-between">
-        {/* Logo */}
-        <h1 className="text-xl font-semibold text-gray-800 transition-colors duration-300 hover:text-gray-600">
-          INTERVIEW AI
-        </h1>
+    <div className="min-h-screen">
+      {/* NAVBAR */}
+      <nav className="fixed top-0 w-full bg-white/90 backdrop-blur-sm border-b border-gray-200 z-50">
+        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
 
-        {/* ✅ Desktop Profile */}
-        <div className="hidden md:flex items-center gap-4  rounded-lg ">
-          <ProfileBlock />
+          {/* --- LOGO --- */}
+          <div
+            className="flex items-center gap-3 cursor-pointer select-none"
+            onClick={() => router.push("/")}
+          >
+            <div className="w-8 h-8 bg-gradient-to-br from-gray-800 to-gray-900 rounded-lg flex items-center justify-center">
+              <Cpu size={18} className="text-white" />
+            </div>
+            <span className="text-xl font-semibold text-gray-900">InterviewAI</span>
+          </div>
+
+          {/* --- CENTER LINKS (Desktop) --- */}
+          <div className="hidden md:flex items-center gap-8">
+            <a href="#features" className="nav-link">AI Features</a>
+            <a href="#how-it-works" className="nav-link">AI Process</a>
+            <a href="#pricing" className="nav-link">Pricing</a>
+          </div>
+
+          {/* --- RIGHT SIDE (Desktop) --- */}
+          <div className="hidden md:flex items-center gap-4">
+            {!user ? (
+              <Link
+                href="/login"
+                className="px-5 py-2.5 bg-gray-900 text-white rounded-lg font-medium hover:bg-gray-800 transition flex items-center gap-2 text-sm"
+              >
+                <Bot size={16} />
+                Launch AI
+              </Link>
+            ) : (
+              <div className="relative" ref={dropdownRef}>
+                <button
+                  onClick={() => setShowDropdown((prev) => !prev)}
+                  className="flex items-center gap-2 px-4 py-2 bg-gray-100 rounded-lg border border-gray-200 hover:bg-gray-200 transition"
+                >
+                  <User2 size={18} className="text-gray-700" />
+                  <span className="text-sm font-medium">{user.firstName}</span>
+                  <ChevronDown
+                    size={16}
+                    className={`text-gray-600 transition-transform ${showDropdown ? "rotate-180" : ""}`}
+                  />
+                </button>
+
+                {showDropdown && (
+                  <div className="absolute right-0 mt-2 w-44 bg-white border border-gray-200 rounded-xl shadow-lg py-2 z-50">
+                    <button
+                      onClick={() => {
+                        setLogoutModal(true);
+                        setShowDropdown(false);
+                      }}
+                      className="w-full flex items-center gap-2 px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition"
+                    >
+                      <LogOut size={16} />
+                      Logout
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* --- MOBILE MENU BUTTON --- */}
+          <button
+            onClick={() => setMenuOpen((prev) => !prev)}
+            className="md:hidden p-2 rounded-lg hover:bg-gray-100 transition"
+          >
+            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
         </div>
-
-        {/* Mobile Menu Toggle */}
-        <button
-          className="md:hidden p-2 rounded-lg text-gray-700 transition-transform duration-300 hover:rotate-90"
-          onClick={toggleMenu}
-        >
-          {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
       </nav>
 
-      {isMenuOpen && (
-        <div
-          className={`flex flex-col gap-3 md:hidden transform transition-all duration-300 origin-top z-30 bg-white rounded-lg p-4${
-            isMenuOpen
-              ? "opacity-100 scale-100 translate-y-2"
-              : "opacity-0 scale-95 -translate-y-2 pointer-events-none"
-          }`}
-        >
-          <ProfileBlock />
-        </div>
-      )}
+      {/* --- MOBILE MENU PANEL --- */}
+      <div
+        className={`fixed top-0 right-0 h-full w-72 bg-white shadow-2xl z-50 p-6 transition-transform duration-300 md:hidden ${
+          isMenuOpen ? "translate-x-0" : "translate-x-full"
+        }`}
+      >
+        {/* HEADER */}
+        <div className="flex items-center justify-between mb-6">
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 bg-gray-900 rounded-lg flex items-center justify-center">
+              <Cpu size={18} className="text-white" />
+            </div>
+            <span className="text-lg font-semibold text-gray-900">InterviewAI</span>
+          </div>
 
-      {/* Modal */}
-      <SignupModal title="Signup" isOpen={isOpen} onClose={toggleModal} />
-    </BasePageContainer>
+          <button
+            onClick={() => setMenuOpen(false)}
+            className="p-2 rounded-lg hover:bg-gray-100 transition"
+          >
+            <X size={20} />
+          </button>
+        </div>
+
+        {/* LINKS */}
+        <div className="space-y-4">
+          <a href="#features" className="mobile-link" onClick={() => setMenuOpen(false)}>AI Features</a>
+          <a href="#how-it-works" className="mobile-link" onClick={() => setMenuOpen(false)}>AI Process</a>
+          <a href="#pricing" className="mobile-link" onClick={() => setMenuOpen(false)}>Pricing</a>
+
+          {!user ? (
+            <Link
+              href="/login"
+              className="w-full py-3 bg-gray-900 text-white text-center rounded-lg font-medium block"
+            >
+              Launch AI
+            </Link>
+          ) : (
+            <>
+              <div className="mt-3 p-4 bg-gray-50 rounded-lg border">
+                <p className="text-gray-900 font-medium">{user.firstName}</p>
+                <p className="text-gray-600 text-sm">{user.email}</p>
+              </div>
+
+              <button
+                onClick={() => {
+                  setLogoutModal(true);
+                  setMenuOpen(false);
+                }}
+                className="w-full mt-3 flex items-center justify-center gap-2 py-3 text-red-600 bg-red-50 rounded-lg hover:bg-red-100 transition"
+              >
+                <LogOut size={16} />
+                Logout
+              </button>
+            </>
+          )}
+        </div>
+      </div>
+
+      {/* LOGOUT MODAL */}
+      <ConfirmLogoutModal
+        isOpen={isLogoutModal}
+        onClose={() => setLogoutModal(false)}
+      />
+
+      {/* PAGE CONTENT */}
+      <div className="pt-18">{children}</div>
+
+      {/* CSS */}
+      <style jsx>{`
+        .nav-link {
+          color: #666;
+          font-size: 0.9rem;
+          font-weight: 500;
+        }
+        .nav-link:hover {
+          color: #111;
+        }
+
+        .mobile-link {
+          display: block;
+          padding: 0.75rem 1rem;
+          background: #f8f8f8;
+          border-radius: 8px;
+          font-size: 0.9rem;
+          color: #444;
+          border: 1px solid #eee;
+          transition: 0.2s;
+        }
+        .mobile-link:hover {
+          background: #f0f0f0;
+        }
+      `}</style>
+    </div>
   );
 };

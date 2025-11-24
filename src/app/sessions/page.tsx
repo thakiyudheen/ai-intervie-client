@@ -1,10 +1,12 @@
 "use client";
-import { SessionsPage } from "@/page/sessions";
+
+import { SessionPage } from "@/components/session";
+
 
 export default function SessionsSection() {
   return (
     <div className="bg-white">
-      <SessionsPage />
+      <SessionPage />
     </div>
   );
 }

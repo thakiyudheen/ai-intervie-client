@@ -82,7 +82,7 @@ export const BaseModal: React.FC<BaseModalProps> = ({
   const defaultModalClass = `
     bg-white 
     rounded-lg shadow-lg 
-    px-4 sm:px-6 md:px-8 py-4 
+    px-4 sm:px-6 md:px-4 py-4 
     max-h-[90vh] overflow-y-auto
   `;
 
@@ -90,7 +90,6 @@ export const BaseModal: React.FC<BaseModalProps> = ({
     <AnimatePresence>
       {isOpen && (
         <>
-          {/* Overlay */}
           <motion.div
             className={clsx("fixed inset-0 bg-black/40 z-40", overlayClassName)}
             initial={{ opacity: 0 }}
@@ -99,7 +98,6 @@ export const BaseModal: React.FC<BaseModalProps> = ({
             onClick={onClose}
           />
 
-          {/* Modal Content */}
           <motion.div
             {...animationProps}
             transition={{ duration: 0.2 }}
