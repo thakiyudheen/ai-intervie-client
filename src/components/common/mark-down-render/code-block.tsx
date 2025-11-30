@@ -4,7 +4,8 @@ import { useState } from "react";
 import { IoMdCheckboxOutline } from "react-icons/io";
 import { IoCopy } from "react-icons/io5";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
-import { vs } from "react-syntax-highlighter/dist/cjs/styles/prism/vs";
+import { oneDark } from "react-syntax-highlighter/dist/cjs/styles/prism";
+
 
 export interface ICopyableCodeBlockProps {
   code: string;
@@ -42,7 +43,7 @@ export const CopyableCodeBlock: React.FC<ICopyableCodeBlockProps> = ({
 
       <SyntaxHighlighter
         language={language}
-        style={vs}
+        style={oneDark}
         customStyle={{ fontSize: "0.9rem", margin: "0rem" }}
       >
         {code}

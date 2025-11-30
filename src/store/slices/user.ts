@@ -5,94 +5,89 @@ import { getUser } from "../actions/get-user";
 import { logoutUser } from "../actions/logout";
 import toast from "react-hot-toast";
 
-export interface IUser {
-  _id: string;
-  firstName: string;
-  lastName: string;
-  email: string;
-}
+import { IUser } from "../interfaces";
+import {
+  AsyncState,
+  createAsyncState,
+  setError,
+  setPending,
+  setSuccess,
+} from "../helper/async-state";
 
-interface AuthState {
-  loading: boolean;
-  user: IUser | null;
-  error: string | null;
+interface IAuthState {
+  user: AsyncState<IUser | null>;
 }
-
-const initialState: AuthState = {
-  loading: false,
-  user: null,
-  error: null,
+const initialState: IAuthState = {
+  user: createAsyncState<IUser | null>(null),
 };
 
 const authSlice = createSlice({
   name: "auth",
   initialState,
   reducers: {
-    logout: (state) => {
-      state.user = null;
-      state.error = null;
+    logoutLocal: (state) => {
+      state.user.data = null;
+      state.user.error = null;
+      toast.success("Logged out");
     },
   },
+
   extraReducers: (builder) => {
     builder
+
+      // SIGNUP
       .addCase(sigupUser.pending, (state) => {
-        state.loading = true;
-        state.error = null;
+        setPending(state.user);
       })
       .addCase(sigupUser.fulfilled, (state, action: PayloadAction<IUser>) => {
-        state.user = action.payload;
-        state.loading = false;
+        setSuccess(state.user, action.payload);
+        toast.success("Signup successful!");
       })
       .addCase(sigupUser.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload || "Signup failed";
+        setError(state.user, action.payload);
+        toast.error(state.user.error!);
       })
 
-      // logout user
-      .addCase(logoutUser.pending, (state) => {
-        state.loading = true;
-        state.error = null;
-      })
-      .addCase(logoutUser.fulfilled, (state) => {
-        state.user = null;
-        state.loading = false;
-        state.error = null;
-      })
-      .addCase(logoutUser.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload || "Failed to logout.";
-        toast.error(state.error);
-      })
-
-      .addCase(getUser.pending, (state) => {
-        state.loading = true;
-        state.error = null;
-      })
-      .addCase(getUser.fulfilled, (state, action: PayloadAction<IUser>) => {
-        state.user = action.payload;
-        state.loading = false;
-      })
-      .addCase(getUser.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload || "user fetching failed";
-      })
-      
+      // LOGIN
       .addCase(loginUser.pending, (state) => {
-        state.loading = true;
-        state.error = null;
+        setPending(state.user);
       })
       .addCase(loginUser.fulfilled, (state, action: PayloadAction<IUser>) => {
-        state.user = action.payload;
-        state.loading = false;
-        toast.success("User logged successfully!");
+        setSuccess(state.user, action.payload);
+        toast.success("Login successful!");
       })
       .addCase(loginUser.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload || "Login failed";
-        toast.error(state.error);
+        setError(state.user, action.payload);
+        toast.error(state.user.error!);
+      })
+
+      // GET USER SESSION
+      .addCase(getUser.pending, (state) => {
+        setPending(state.user);
+      })
+      .addCase(getUser.fulfilled, (state, action: PayloadAction<IUser>) => {
+        console.log("this is user", action.payload);
+        
+        setSuccess(state.user, action.payload);
+      })
+      .addCase(getUser.rejected, (state, action) => {
+        setError(state.user, action.payload);
+      })
+
+      // SERVER LOGOUT
+      .addCase(logoutUser.pending, (state) => {
+        setPending(state.user);
+      })
+      .addCase(logoutUser.fulfilled, (state) => {
+        setSuccess(state.user, null);
+        toast.success("Logged out successfully");
+      })
+      .addCase(logoutUser.rejected, (state, action) => {
+        setError(state.user, action.payload);
+        toast.error(state.user.error!);
       });
   },
 });
 
-export const { logout } = authSlice.actions;
+export const { logoutLocal } = authSlice.actions;
 export default authSlice.reducer;

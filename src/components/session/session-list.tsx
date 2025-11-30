@@ -2,10 +2,10 @@
 
 import React, { useState } from "react";
 import { Sparkles } from "lucide-react";
-import { ISession } from "@/store/slices/interview";
 import { DeleteSessionModal } from "./delete-session-modal";
 import { SessionCard } from "./session-card";
-import { SessionCardSkeleton } from "./session-page-skelton";
+import { Shimmer } from "../common/shrimmer";
+import { ISession } from "@/store/interfaces";
 
 interface ISessionGrid {
   sessions: ISession[];
@@ -31,7 +31,6 @@ export const SessionGrid: React.FC<ISessionGrid> = (props) => {
       <div
         className="
           rounded-xl 
-          border border-gray-200 
           bg-white 
           p-[.75rem] 
           hover:border-gray-300 
@@ -66,3 +65,18 @@ export const SessionGrid: React.FC<ISessionGrid> = (props) => {
     </>
   );
 };
+
+export const SessionCardSkeleton = () => (
+  <div className="bg-white border border-gray-200 rounded-lg p-3 space-y-3">
+    <div className="flex justify-between">
+      <Shimmer className="h-4 w-24" />
+      <Shimmer className="h-4 w-4 rounded-full" rounded="full" />
+    </div>
+
+    <div className="grid grid-cols-3 gap-2">
+      <Shimmer className="h-10 w-full rounded-lg" />
+      <Shimmer className="h-10 w-full rounded-lg" />
+      <Shimmer className="h-10 w-full rounded-lg" />
+    </div>
+  </div>
+);

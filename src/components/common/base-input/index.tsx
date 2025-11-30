@@ -46,7 +46,6 @@ export const InputText: React.FC<InputTextProps> = ({
     <div className={clsx("relative mb-4", fullWidth && "w-full")}>
       <div className="relative">
 
-        {/* Input Field */}
         <input
           {...rest}
           type={inputType}
@@ -90,7 +89,6 @@ export const InputText: React.FC<InputTextProps> = ({
           )}
         />
 
-        {/* Floating Label */}
         {label && (
           <label
             className={clsx(
@@ -118,7 +116,6 @@ export const InputText: React.FC<InputTextProps> = ({
           </label>
         )}
 
-        {/* START ICON */}
         {startIcon && (
           <div
             className={clsx(
@@ -135,7 +132,6 @@ export const InputText: React.FC<InputTextProps> = ({
           </div>
         )}
 
-        {/* END ICONS */}
         <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-2">
 
           {error && !disabled && (
@@ -163,7 +159,6 @@ export const InputText: React.FC<InputTextProps> = ({
         </div>
       </div>
 
-      {/* Helper Text */}
       {helperText && (
         <div className="flex items-start gap-1 mt-1 px-1">
           {error && <AlertCircle size={14} className="text-red-500 mt-0.5" />}

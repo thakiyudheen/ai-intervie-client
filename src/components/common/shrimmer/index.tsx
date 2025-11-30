@@ -5,7 +5,7 @@ import { twMerge } from "tailwind-merge";
 
 interface ShimmerProps {
   className?: string;
-  rounded?: string; // "sm" | "md" | "lg" | "xl" | "full"
+  rounded?: string; // "sm" | "md" | "lg" | "xl" | "full" we can choose specific options
 }
 
 export const Shimmer: React.FC<ShimmerProps> = ({

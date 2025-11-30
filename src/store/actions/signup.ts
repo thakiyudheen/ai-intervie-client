@@ -1,11 +1,11 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { api } from "@/axios";
-import { IUser } from "../slices/user";
-import { AuthFormValues } from "@/core/interfaces/auth-interfaces";
+import { IUser } from "../interfaces";
+import { TSignUpUserForm } from "../interfaces/user";
 
 export const sigupUser = createAsyncThunk<
   IUser,
-  AuthFormValues,
+  TSignUpUserForm,
   { rejectValue: string }
 >("auth/signup", async (params, thunkAPI) => {
   try {

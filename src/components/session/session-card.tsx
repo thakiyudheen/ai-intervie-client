@@ -2,9 +2,9 @@
 
 import React, { ReactNode } from "react";
 import { Briefcase, Layers, Target, ClipboardList, Trash2 } from "lucide-react";
-import { ISession } from "@/store/slices/interview";
 import { useRouter } from "next/navigation";
 import { AppRouteConstants } from "@/navigation";
+import { ISession } from "@/store/interfaces";
 
 type StatProps = {
   label: string;
@@ -26,9 +26,8 @@ export const SessionCard: React.FC<SessionCardProps> = (props) => {
         bg-white border border-gray-200 rounded-lg p-3 
         hover:bg-gray-50 transition
       "
-      onClick={()=>router.push(AppRouteConstants.viewQuestions(session._id))}
+      onClick={()=>router.push(AppRouteConstants.interviewLobby(session._id))}
     >
-      {/* Header */}
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h3
@@ -58,7 +57,6 @@ export const SessionCard: React.FC<SessionCardProps> = (props) => {
         </button>
       </div>
 
-      {/* Stats */}
       <div
         className="
           mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2

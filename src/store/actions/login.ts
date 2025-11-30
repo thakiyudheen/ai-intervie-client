@@ -1,11 +1,11 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { api } from "@/axios";
-import { IUser } from "../slices/user";
-import { AuthFormValues } from "@/core/interfaces/auth-interfaces";
+import { IUser } from "../interfaces";
+import { TLoginUserForm } from "../interfaces/user";
 
 export const loginUser = createAsyncThunk<
   IUser,
-  AuthFormValues,
+  TLoginUserForm,
   { rejectValue: string }
 >("auth/login", async (params, thunkAPI) => {
   try {
@@ -14,7 +14,6 @@ export const loginUser = createAsyncThunk<
     });
     return response.data.data;
   } catch (error) {
-    console.log("this is teh resposnse>>>>>>>>>>>>>>>>>>>>>>>>>>>>>111",error );
     return thunkAPI.rejectWithValue(
       error?.response?.data?.message ?? "Failed to fetch user"
     );

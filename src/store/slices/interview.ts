@@ -1,47 +1,27 @@
-import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { fetchAnsewrs } from "../actions/get-answer";
-import { fetchSessions } from "../actions/get-sessions";
-import { getQuestions } from "../actions/get-questions";
+import { createSlice } from "@reduxjs/toolkit";
+import { IExplantion, IInterviewFeedback, ISession } from "../interfaces";
+import { AsyncState, createAsyncState, setError, setPending, setSuccess } from "../helper/async-state";
+import { getInterviewSessions } from "../actions/get-sessions";
 import { createSession } from "../actions/create-session";
-import toast from "react-hot-toast";
 import { deleteSession } from "../actions/delete-session";
-
-export interface ISession {
-  _id?: string;
-  userId?: string;
-  role: string;
-  experience: number;
-  topicsToFocus: string;
-  noOfQuestions: number;
-  createdAt?: Date;
-}
-
-export type TQuestions = {
-  question: string;
-  answer: string;
-};
-
-export interface IExplantion {
-  title: string;
-  explanation: string;
-}
+import { getInterviewQuestions } from "../actions/get-questions";
+import { getInterviewAnswers } from "../actions/get-answer";
+import { getInterviewFeedBack } from "../actions/get-feedback";
 
 interface InterviewState {
-  loading: boolean;
-  answerLoading: boolean;
-  error: string | null;
-  questions: TQuestions[];
-  answers: IExplantion | null;
-  sessions: ISession[];
+  questions: AsyncState<string[]>;
+  answer: AsyncState<IExplantion | null>;
+  sessions: AsyncState<ISession[]>;
+  sessionDetails: AsyncState<ISession | null>;
+  feedback: AsyncState<IInterviewFeedback | null>;
 }
 
 const initialState: InterviewState = {
-  loading: false,
-  answerLoading: false,
-  error: null,
-  questions: [],
-  answers: null,
-  sessions: [],
+  questions: createAsyncState<string[]>([]),
+  answer: createAsyncState<IExplantion | null>(null),
+  sessions: createAsyncState<ISession[]>([]),
+  sessionDetails: createAsyncState<ISession | null>(null),
+  feedback: createAsyncState<IInterviewFeedback | null>(null),
 };
 
 const interviewSlice = createSlice({
@@ -49,98 +29,81 @@ const interviewSlice = createSlice({
   initialState,
   reducers: {
     clearQuestions: (state) => {
-      state.questions = null;
-      state.error = null;
+      state.questions = createAsyncState<string[]>([]);
     },
   },
+
   extraReducers: (builder) => {
     builder
-      // fetch session
-      .addCase(fetchSessions.pending, (state) => {
-        state.loading = true;
-        state.error = null;
+
+      // Sessions
+      .addCase(getInterviewSessions.pending, (state) => {
+        setPending(state.sessions);
       })
-      .addCase(
-        fetchSessions.fulfilled,
-        (state, action: PayloadAction<ISession[]>) => {
-          state.loading = false;
-          state.sessions = action.payload;
-        }
-      )
-      .addCase(fetchSessions.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload || "Failed to fetch sessions.";
-        toast.error(state.error);
+      .addCase(getInterviewSessions.fulfilled, (state, action) => {
+        setSuccess(state.sessions, action.payload);
+      })
+      .addCase(getInterviewSessions.rejected, (state, action) => {
+        setError(state.sessions, action.payload);
       })
 
-      // create sesoion
+      // Create session
       .addCase(createSession.pending, (state) => {
-        state.loading = true;
-        state.error = null;
+        setPending(state.sessions);
       })
-      .addCase(
-        createSession.fulfilled,
-        (state, action: PayloadAction<ISession>) => {
-          state.loading = false;
-          state.sessions.push(action.payload);
-          toast.success("Session created successfully");
-        }
-      )
+      .addCase(createSession.fulfilled, (state, action) => {
+        state.sessions.isLoading = false;
+        state.sessions.data.unshift(action.payload);
+      })
       .addCase(createSession.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload || "Failed to fetch sessions.";
-        toast.error("Error while creating session");
+        setError(state.sessions, action.payload);
       })
 
+      // Delete session
       .addCase(deleteSession.pending, (state) => {
-        state.loading = true;
-        state.error = null;
+        setPending(state.sessions);
       })
-      .addCase(
-        deleteSession.fulfilled,
-        (state, action: PayloadAction<{ sessionId: string }>) => {
-          const { sessionId } = action.payload;
-          state.loading = false;
-          state.sessions = state.sessions.filter((el) => el._id !== sessionId);
-        }
-      )
+      .addCase(deleteSession.fulfilled, (state, action) => {
+        state.sessions.isLoading = false;
+        state.sessions.data = state.sessions.data.filter(
+          (el) => el._id !== action.payload.sessionId
+        );
+      })
       .addCase(deleteSession.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload || "Failed to delete session.";
+        setError(state.sessions, action.payload);
       })
 
-      // fetch Questions
-      .addCase(getQuestions.pending, (state) => {
-        state.loading = true;
-        state.error = null;
+      // Questions
+      .addCase(getInterviewQuestions.pending, (state) => {
+        setPending(state.questions);
       })
-      .addCase(
-        getQuestions.fulfilled,
-        (state, action: PayloadAction<TQuestions[]>) => {
-          state.loading = false;
-          state.questions = action.payload;
-        }
-      )
-      .addCase(getQuestions.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload || "Failed to fetch questoins.";
+      .addCase(getInterviewQuestions.fulfilled, (state, action) => {
+        setSuccess(state.questions, action.payload);
+      })
+      .addCase(getInterviewQuestions.rejected, (state, action) => {
+        setError(state.questions, action.payload);
       })
 
-      // Answer fetching
-      .addCase(fetchAnsewrs.pending, (state) => {
-        state.answerLoading = true;
-        state.error = null;
+      // Answers
+      .addCase(getInterviewAnswers.pending, (state) => {
+        setPending(state.answer);
       })
-      .addCase(
-        fetchAnsewrs.fulfilled,
-        (state, action: PayloadAction<IExplantion>) => {
-          state.answerLoading = false;
-          state.answers = action.payload;
-        }
-      )
-      .addCase(fetchAnsewrs.rejected, (state, action) => {
-        state.answerLoading = false;
-        state.error = action.payload || "Failed to fetch answer.";
+      .addCase(getInterviewAnswers.fulfilled, (state, action) => {
+        setSuccess(state.answer, action.payload);
+      })
+      .addCase(getInterviewAnswers.rejected, (state, action) => {
+        setError(state.answer, action.payload);
+      })
+
+      // Feedback
+      .addCase(getInterviewFeedBack.pending, (state) => {
+        setPending(state.feedback);
+      })
+      .addCase(getInterviewFeedBack.fulfilled, (state, action) => {
+        setSuccess(state.feedback, action.payload);
+      })
+      .addCase(getInterviewFeedBack.rejected, (state, action) => {
+        setError(state.feedback, action.payload);
       });
   },
 });

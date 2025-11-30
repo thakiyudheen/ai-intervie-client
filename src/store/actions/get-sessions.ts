@@ -1,12 +1,12 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { api } from "@/axios";
-import { ISession } from "../slices/interview";
+import { ISession } from "../interfaces";
 
-export const fetchSessions = createAsyncThunk<
+export const getInterviewSessions = createAsyncThunk<
   ISession[],
   void,
   { rejectValue: string }
->("interview/fetchSessions", async (params, thunkAPI) => {
+>("interview/getInterviewSessions", async (params, thunkAPI) => {
   try {
     const response = await api.get("/ai/sessions");
     return response.data.data;

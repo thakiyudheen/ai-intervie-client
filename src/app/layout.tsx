@@ -5,8 +5,8 @@ import { Poppins } from "next/font/google";
 import { Provider } from "react-redux";
 import { store } from "@/store";
 import { Toaster } from "react-hot-toast";
-import { Navbar } from "@/components/common/nav/navbar";
 import { AuthProvider } from "@/hoc/auth-provider";
+import { AppLayout } from "@/components/common/layout/app-layout";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -25,10 +25,10 @@ export default function RootLayout({
         <Provider store={store}>
           <AuthProvider>
             <Toaster
-              position="bottom-right"
+              position="top-center"
               toastOptions={{ duration: 3000 }}
             />
-            <Navbar>{children}</Navbar>
+            <AppLayout>{children}</AppLayout>
           </AuthProvider>
         </Provider>
       </body>

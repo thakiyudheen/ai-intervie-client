@@ -11,16 +11,14 @@ import { useRouter } from "next/navigation";
 export const SignupPage: React.FC = () => {
   const router = useRouter();
 
-  const { formik } = useSignupForm((values) => {
-    console.log("Signup completed:", values);
+  const { formik } = useSignupForm(() => {
+    router.push(AppRouteConstants.LOGIN);
   });
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4 py-8">
+    <div className=" flex items-center justify-center">
       <div className="w-full max-w-md">
-
         <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
-
           <div className="text-center mb-6">
             <div className="w-12 h-12 bg-gray-900 rounded-xl flex items-center justify-center mx-auto mb-3 shadow-sm">
               <Brain size={22} className="text-white" />
@@ -33,7 +31,6 @@ export const SignupPage: React.FC = () => {
           </div>
 
           <form onSubmit={formik.handleSubmit}>
-            
             <div className="grid grid-cols-2 gap-[.75rem]">
               <InputText
                 label="First Name"

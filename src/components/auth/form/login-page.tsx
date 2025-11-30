@@ -8,12 +8,13 @@ import { BaseButton } from "@/components/common/base-button";
 import { useRouter } from "next/navigation";
 import { AppRouteConstants } from "@/navigation";
 
+
 export const LoginPage: React.FC = () => {
   const router = useRouter();
-  const { formik } = useLoginForm(() => {});
+  const { formik } = useLoginForm(() => router.push(AppRouteConstants.HOME));
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4 py-8">
+    <div className="min-h flex items-center justify-center ">
       <div className="w-full max-w-md">
 
         {/* Card */}

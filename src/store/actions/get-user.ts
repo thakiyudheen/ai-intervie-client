@@ -1,6 +1,6 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { api } from "@/axios";
-import { IUser } from "../slices/user";
+import { IUser } from "../interfaces";
 
 export const getUser = createAsyncThunk<IUser, void, { rejectValue: string }>(
   "auth/getUser",

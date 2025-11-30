@@ -1,34 +1,18 @@
 "use client";
 
 import React from "react";
-import { useFormik } from "formik";
 import { Layers, Target, ClipboardList, Briefcase } from "lucide-react";
 import { BaseButton } from "@/components/common/base-button";
 import { InputText } from "@/components/common/base-input";
-import { useAppDispatch } from "@/hook";
-import { createSession } from "@/store/actions/create-session";
-import { fetchSessions } from "@/store/actions/get-sessions";
+import { useCreateSessionForm } from "../hooks/use-create-session";
 
 export const CreateSessionPanel: React.FC = () => {
-  const dispatch = useAppDispatch();
 
-  const formik = useFormik({
-    initialValues: {
-      role: "",
-      experience: 1,
-      topicsToFocus: "",
-      noOfQuestions: 5,
-    },
-    onSubmit: async (values, helpers) => {
-      await dispatch(createSession(values));
-      await dispatch(fetchSessions())
-      helpers.resetForm();
-    },
-  });
+  const { formik } = useCreateSessionForm();
 
   return (
-    <div className="bg-white border border-gray-200 rounded-xl p-3">
-      <form onSubmit={formik.handleSubmit} className="space-y-3">
+    <div className="bg-white ">
+      <form onSubmit={formik.handleSubmit} className="space-y-[.75rem]">
         <InputText
           label="Job Role"
           name="role"
