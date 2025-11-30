@@ -54,7 +54,7 @@ export const VideoLobby: React.FC = () => {
   const globalLoading = loading || questions.isLoading;
 
   return (
-    <main className="min-h-screen bg-gray-50 flex items-center justify-center p-4 sm:p-6 relative">
+    <main className="min-h-screen bg-gray-50 flex items-center justify-center  relative">
 
       {/* Background grid pattern */}
       <div className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.03)_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none"></div>
