@@ -134,7 +134,7 @@ export const SessionPage: React.FC = () => {
       </header>
 
       {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <div className="max-w-7xl mx-auto  py-6 sm:py-8">
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,380px)_1fr] gap-4 sm:gap-6">
           {/* Create Session Panel */}
           <aside className="bg-white border border-gray-200 rounded-xl p-4 sm:p-6 h-fit">
