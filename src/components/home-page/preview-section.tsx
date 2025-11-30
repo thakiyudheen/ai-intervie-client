@@ -59,7 +59,7 @@ export const PreviewSection = () => {
 
   return (
     <section className="py-4 sm:py-8 md:py-12">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto ">
         {/* Main Card */}
         <div 
           className="relative bg-white rounded-xl border border-gray-200 p-4 sm:p-6 md:p-8 transition-all duration-300 group"

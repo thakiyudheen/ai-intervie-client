@@ -6,7 +6,7 @@ import { AppRouteConstants } from "@/navigation";
 
 export const HeroSection = () => {
   return (
-    <section className="pt-5 pb-20 bg-gradient-to-br from-gray-50 to-gray-100">
+    <section className="pt-5 pb-20 ">
       <div className="max-w-4xl mx-auto">
         <div className="text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white rounded-full border border-gray-200 mb-6 shadow-sm">
