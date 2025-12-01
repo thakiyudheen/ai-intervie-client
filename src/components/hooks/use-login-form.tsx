@@ -21,7 +21,7 @@ export const useLoginForm = (onComplete: (values: TLoginUserForm) => void) => {
     }),
 
     onSubmit: async (values) => {
-      await dispatch(loginUser(values));
+      await dispatch(loginUser(values)).unwrap();
       onComplete(values);
     },
   });

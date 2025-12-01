@@ -7,6 +7,7 @@ import { store } from "@/store";
 import { Toaster } from "react-hot-toast";
 import { AuthProvider } from "@/hoc/auth-provider";
 import { AppLayout } from "@/components/common/layout/app-layout";
+import { SnackbarProvider } from "@/components/common/app-snackbar";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -23,13 +24,15 @@ export default function RootLayout({
     <html lang="en" className={poppins.variable}>
       <body className="font-poppins">
         <Provider store={store}>
-          <AuthProvider>
-            <Toaster
-              position="top-center"
-              toastOptions={{ duration: 3000 }}
-            />
-            <AppLayout>{children}</AppLayout>
-          </AuthProvider>
+          <SnackbarProvider position="bottom-right">
+            <AuthProvider>
+              <Toaster
+                position="top-center"
+                toastOptions={{ duration: 3000 }}
+              />
+              <AppLayout>{children}</AppLayout>
+            </AuthProvider>
+          </SnackbarProvider>
         </Provider>
       </body>
     </html>

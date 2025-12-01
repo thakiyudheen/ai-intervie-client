@@ -13,6 +13,7 @@ import {
   setPending,
   setSuccess,
 } from "../helper/async-state";
+import { Snackbar } from "@/components/common/app-snackbar";
 
 interface IAuthState {
   user: AsyncState<IUser | null>;
@@ -28,7 +29,7 @@ const authSlice = createSlice({
     logoutLocal: (state) => {
       state.user.data = null;
       state.user.error = null;
-      toast.success("Logged out");
+      Snackbar.success("Logged out successfully !");
     },
   },
 
@@ -36,29 +37,25 @@ const authSlice = createSlice({
     builder
 
       // SIGNUP
-      .addCase(sigupUser.pending, (state) => {
-        setPending(state.user);
-      })
+    
       .addCase(sigupUser.fulfilled, (state, action: PayloadAction<IUser>) => {
         setSuccess(state.user, action.payload);
-        toast.success("Signup successful!");
+        Snackbar.success("Signup successfully !");
       })
       .addCase(sigupUser.rejected, (state, action) => {
         setError(state.user, action.payload);
-        toast.error(state.user.error!);
+        Snackbar.error(state.user.error!);
       })
 
       // LOGIN
-      .addCase(loginUser.pending, (state) => {
-        setPending(state.user);
-      })
+     
       .addCase(loginUser.fulfilled, (state, action: PayloadAction<IUser>) => {
         setSuccess(state.user, action.payload);
-        toast.success("Login successful!");
+        Snackbar.success("Logged successfully !");
       })
       .addCase(loginUser.rejected, (state, action) => {
         setError(state.user, action.payload);
-        toast.error(state.user.error!);
+        Snackbar.error(state.user.error!);
       })
 
       // GET USER SESSION
@@ -66,8 +63,6 @@ const authSlice = createSlice({
         setPending(state.user);
       })
       .addCase(getUser.fulfilled, (state, action: PayloadAction<IUser>) => {
-        console.log("this is user", action.payload);
-
         setSuccess(state.user, action.payload);
       })
       .addCase(getUser.rejected, (state, action) => {
@@ -80,7 +75,7 @@ const authSlice = createSlice({
       })
       .addCase(logoutUser.fulfilled, (state) => {
         setSuccess(state.user, null);
-        toast.success("Logged out successfully");
+        Snackbar.success("Log out successfully !");
       })
       .addCase(logoutUser.rejected, (state, action) => {
         setError(state.user, action.payload);
