@@ -12,7 +12,8 @@ export const sigupUser = createAsyncThunk<
     const response = await api.post("/auth/signup", {
       ...params,
     });
-    return response.data;
+   
+    return response.data.data;
   } catch (error) {
     return thunkAPI.rejectWithValue(
       (error as Error).message ?? "Failed to fetch interview questions"

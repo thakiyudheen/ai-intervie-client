@@ -67,7 +67,7 @@ const authSlice = createSlice({
       })
       .addCase(getUser.fulfilled, (state, action: PayloadAction<IUser>) => {
         console.log("this is user", action.payload);
-        
+
         setSuccess(state.user, action.payload);
       })
       .addCase(getUser.rejected, (state, action) => {
