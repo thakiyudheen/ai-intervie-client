@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Documentation Strategy: "Living Documentation"
 
-## Getting Started
+**Goal:** Ensure documentation is accurate, drift-free, and corporate-grade.
 
-First, run the development server:
+## Phase 1: Transitional (Current State)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+_Use this phase while Test coverage is low._
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 1. API Behavior Docs (Manual but Structured)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Since tests are not yet reliable documentation, we will write **Structured Behavior Specs** in Markdown.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Format**: Gherkin-style ("Given/When/Then") plain text.
+- **Location**: `docs/specs/{module}/{feature}.md`.
+- **Purpose**: These serve as the "requirements" for the future tests.
+- **Rule**: Every behavior doc MUST describe:
+  - **Happy Path**: What happens when everything goes right?
+  - **Edge Cases**: What if the user is inactive? What if the subscription is expired?
+  - **Technical Implementation**: Which Use Case is called? Key DB queries? (Briefly).
 
-## Learn More
+### 2. Automated Reference (Swagger)
 
-To learn more about Next.js, take a look at the following resources:
+- **Status**: **Implement Immediately**.
+- Even with manual behavior docs, the _structure_ (Request/Response shapes) should still be auto-generated from code logic to prevent schema drift.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Phase 2: Target State (Future)
 
-## Deploy on Vercel
+_Transition to this once Test Framework is solid._
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 1. Tests as Documentation
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Replace the manual Behavior Specs with Integration Tests.
+
+- **Strategy**: The "Given/When/Then" text from Phase 1 becomes the Test Suite descriptions.
+- **Tooling**: Use test reporters to generate the HTML documentation from the test execution.
+
+### 2. ADRs (Architecture Decision Records)
+
+- **What**: Why did we choose particular technologies or patterns?
+- **Where**: `docs/adr/`.
+
+---
+
+## Implementation Guide (Phase 1)
+
+1.  **Create Template**: Use `docs/templates/api_behavior_template.md`.
+2.  **Write Spec**: Before coding (or refactoring), write the Spec file.
+3.  **Review**: Product/Lead reviews the Spec.
+4.  **Code**: Implement to match the Spec.
